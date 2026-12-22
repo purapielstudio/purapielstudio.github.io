@@ -5,7 +5,7 @@ const LOCAL = {
 
   // Con código de país y sin signos. Argentina: 549 + área + número.
   // Si queda vacío, WhatsApp pregunta a qué contacto enviar el mensaje.
-  whatsapp: "",
+  whatsapp: "5491123967884",
   instagram: "purapielstudio",
 
   // direccion es lo que se lee en la página. mapa es lo que se busca en Google Maps.
