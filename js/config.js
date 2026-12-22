@@ -1,0 +1,24 @@
+// Datos del local. Es lo primero que hay que completar.
+const LOCAL = {
+  nombre: "Pura Piel Studio",
+  bajada: "Estética facial y corporal en Temperley. Respondé unas preguntas y pedí tu turno.",
+
+  // Con código de país y sin signos. Argentina: 549 + área + número.
+  // Si queda vacío, WhatsApp pregunta a qué contacto enviar el mensaje.
+  whatsapp: "",
+  instagram: "purapielstudio",
+
+  // direccion es lo que se lee en la página. mapa es lo que se busca en Google Maps.
+  // Si no se quiere publicar la dirección exacta, dejar solo la zona.
+  direccion: "San José, Temperley",
+  mapa: "San José, Temperley, Buenos Aires, Argentina",
+
+  // Por ejemplo: [["Lunes a viernes", "10 a 19 h"], ["Sábados", "10 a 14 h"]]
+  // Vacío = se muestra "Atención con turno previo".
+  horarios: [],
+
+  momentos: ["Mañana", "Tarde", "Me da igual"],
+
+  // Muestra el aviso "Página de muestra". Poner false al publicar la página real.
+  demo: true,
+};

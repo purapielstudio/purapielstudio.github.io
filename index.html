@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pura Piel Studio, estética en Temperley</title>
+<meta name="description" content="Estética facial y corporal en Temperley. Encontrá tu tratamiento y pedí turno por WhatsApp.">
+<meta name="theme-color" content="#94a267">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="portada" id="inicio">
+  <nav class="barra">
+    <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="48" height="48"><span data-local="nombre">Pura Piel Studio</span></a>
+    <a class="enlace" href="#tratamientos">Tratamientos</a>
+    <a class="enlace" href="#donde">Dónde estamos</a>
+    <button class="boton claro" type="button" data-turno="">Pedir turno</button>
+  </nav>
+  <div class="portada-cuerpo">
+    <div class="portada-texto">
+      <h1>Encontrá el tratamiento para tu piel</h1>
+      <p data-local="bajada"></p>
+    </div>
+    <svg class="dibujo" viewBox="0 0 600 340" aria-hidden="true">
+      <defs>
+        <path id="rayo" d="M300 40l9 62h-18Z"/>
+        <g id="rayos"><use href="#rayo"/><use href="#rayo" transform="rotate(22.5 300 180)"/><use href="#rayo" transform="rotate(45 300 180)"/><use href="#rayo" transform="rotate(67.5 300 180)"/></g>
+        <clipPath id="c-vela"><rect x="222" y="236" width="58" height="94" rx="7"/></clipPath>
+        <clipPath id="c-frasco"><path d="M322 208h40a16 16 0 0 1 16 16v94a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12v-94a16 16 0 0 1 16-16Z"/></clipPath>
+      </defs>
+      <g fill="#fff"><circle cx="300" cy="180" r="70"/><use href="#rayos"/><use href="#rayos" transform="rotate(90 300 180)"/><use href="#rayos" transform="rotate(180 300 180)"/><use href="#rayos" transform="rotate(270 300 180)"/></g>
+      <ellipse cx="320" cy="331" rx="272" ry="9" fill="#1f3527" opacity=".25"/>
+      <g>
+        <rect x="42" y="290" width="164" height="40" rx="20" fill="#f0dcd2"/><path d="M130 290h56a20 20 0 0 1 0 40h-56q16-20 0-40Z" fill="#dcbcad"/>
+        <rect x="52" y="250" width="146" height="40" rx="20" fill="#fff"/><path d="M128 250h50a20 20 0 0 1 0 40h-50q16-20 0-40Z" fill="#e4e8d8"/>
+        <circle cx="178" cy="270" r="9" fill="none" stroke="#94a267" stroke-width="3"/><circle cx="186" cy="310" r="9" fill="none" stroke="#b98d7b" stroke-width="3"/>
+      </g>
+      <g><path d="M251 188q18 22 0 38-18-16 0-38Z" fill="#f2a765"/><path d="M251 224v14" stroke="#1f3527" stroke-width="3"/>
+        <rect x="222" y="236" width="58" height="94" rx="7" fill="#f7ece5"/><path clip-path="url(#c-vela)" d="M258 230h30v104h-30Z" fill="#dcbcad"/></g>
+      <g><path d="M333 146a9 9 0 0 1 18 0v40h-18Z" fill="#c98f79"/><rect x="326" y="180" width="32" height="29" rx="3" fill="#1f3527"/>
+        <path d="M322 208h40a16 16 0 0 1 16 16v94a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12v-94a16 16 0 0 1 16-16Z" fill="#2f5a47"/>
+        <path clip-path="url(#c-frasco)" d="M352 200h40v140h-40Z" fill="#1f3527" opacity=".45"/><rect x="317" y="244" width="50" height="50" rx="3" fill="#fff"/>
+        <path d="M326 263h32M326 275h20" stroke="#2f5a47" stroke-width="4" stroke-linecap="round"/></g>
+      <g><path d="M544 330q22-80-6-168" fill="none" stroke="#2f5a47" stroke-width="5"/>
+        <g fill="#2f5a47"><path d="M553 280q44-8 46-44-42 2-46 44ZM549 236q38-16 34-50-36 10-34 50ZM538 164q18-24 2-48-20 20-2 48Z"/></g>
+        <g fill="#41735c"><path d="M552 292q-46-4-52-40 44-2 52 40ZM551 244q-42-10-42-44 38 4 42 44ZM545 200q-34-14-30-44 32 8 30 44Z"/></g></g>
+      <g><ellipse cx="462" cy="312" rx="72" ry="19" fill="#3b4a40"/><ellipse cx="452" cy="306" rx="46" ry="8" fill="#5d6d62"/>
+        <ellipse cx="458" cy="280" rx="55" ry="16" fill="#6d7d70"/><ellipse cx="450" cy="275" rx="34" ry="6" fill="#93a294"/>
+        <ellipse cx="463" cy="253" rx="39" ry="13" fill="#c9d0c0"/><ellipse cx="457" cy="249" rx="23" ry="5" fill="#fff"/></g>
+    </svg>
+    <section class="quiz" id="quiz" aria-label="Encontrá tu tratamiento"></section>
+  </div>
+</header>
+
+<main>
+  <section class="banda" id="tratamientos">
+    <h2>Tratamientos</h2>
+    <p class="aviso" id="aviso-demo" hidden>Página de muestra: faltan confirmar los tratamientos, los precios, la dirección y los horarios.</p>
+    <div class="chips" id="categorias" role="group" aria-label="Tipo de tratamiento"></div>
+    <div class="lista" id="lista"></div>
+    <noscript>Para ver los tratamientos activá JavaScript en tu navegador.</noscript>
+  </section>
+
+  <section class="regalo" id="regalo">
+    <div>
+      <h2>Regalá un turno</h2>
+      <p>Elegís el tratamiento, coordinamos por WhatsApp y esa persona reserva cuando quiera.</p>
+      <button class="boton" type="button" data-regalo>Quiero regalar un turno</button>
+    </div>
+    <svg viewBox="0 0 320 190" aria-hidden="true">
+      <path d="M24 34h272v36a16 16 0 0 0 0 32v64H24v-64a16 16 0 0 0 0-32Z" fill="#c98f79" transform="translate(6 8)" opacity=".5"/>
+      <path d="M24 34h272v36a16 16 0 0 0 0 32v64H24v-64a16 16 0 0 0 0-32Z" fill="#fff"/>
+      <path d="M212 34h26v132h-26Z" fill="#2f5a47"/><path d="M225 34q-46-4-40-24 14-16 40 24 26-40 40-24 6 20-40 24Z" fill="#41735c"/>
+      <path d="M50 76h112M50 100h84M50 124h56" stroke="#94a267" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </section>
+
+  <section class="banda donde" id="donde">
+    <div>
+      <h2>Dónde estamos</h2>
+      <p class="direccion" data-local="direccion"></p>
+      <ul id="horarios"></ul>
+      <div class="acciones">
+        <a class="boton" id="llegar" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton borde" id="instagram" target="_blank" rel="noopener">Escribir por Instagram</a>
+      </div>
+    </div>
+    <iframe id="mapa" title="Mapa de la zona" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="marca" data-local="nombre">Pura Piel Studio</p>
+  <p>La recomendación es orientativa: el tratamiento se define en la consulta. Si estás embarazada, tenés alergias, tomás medicación o tenés algún problema en la piel, contalo al pedir el turno.</p>
+</footer>
+
+<button class="boton fijo" type="button" data-turno="">Pedir turno</button>
+
+<dialog class="hoja" id="turno" aria-labelledby="turno-titulo">
+  <div class="hoja-cabeza">
+    <h2 id="turno-titulo">Pedir turno</h2>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+  </div>
+  <form id="turno-form" novalidate>
+    <label for="tratamiento">Tratamiento</label>
+    <select id="tratamiento"></select>
+    <label for="nombre">Tu nombre</label>
+    <input id="nombre" autocomplete="name" aria-describedby="error-nombre">
+    <p class="error" id="error-nombre" role="alert"></p>
+    <label for="dia">Qué día te queda bien (opcional)</label>
+    <input id="dia" type="date" aria-describedby="error-dia">
+    <p class="error" id="error-dia" role="alert"></p>
+    <fieldset><legend>En qué momento</legend><div class="opciones" id="momentos"></div></fieldset>
+    <fieldset><legend>¿Es tu primera vez?</legend><div class="opciones" id="primera"></div></fieldset>
+    <button class="boton ancho" type="submit">Enviar por WhatsApp</button>
+    <p class="aviso">El turno queda confirmado cuando te respondemos.</p>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/tratamientos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
