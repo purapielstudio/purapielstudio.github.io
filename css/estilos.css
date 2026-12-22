@@ -63,10 +63,14 @@ img, svg { display: block; max-width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .chips button { min-height: 44px; padding: 0 15px; border: 1px solid var(--linea); border-radius: 99px; background: #fff; font-weight: 500; }
 .chips button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+.nota { max-width: 48em; margin-top: 16px; }
 .lista { display: grid; column-gap: 56px; margin-top: 12px; }
-.item { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--linea); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start; align-content: start; padding: 20px 0; border-bottom: 1px solid var(--linea); }
 .item h3 { font-size: 25px; }
-.item .precio { font-weight: 600; padding-top: 4px; }
+.precio { font-weight: 600; }
+.precio small { font-size: 14px; font-weight: 500; color: var(--suave); }
+.item .precio { padding-top: 4px; text-align: right; }
+.item .precio small { display: block; }
 .item p { grid-column: 1 / -1; max-width: 34em; }
 .item button { justify-self: start; min-height: 44px; padding: 0 18px; border: 1px solid var(--verde); border-radius: 99px; background: none; color: var(--verde); font-weight: 600; }
 .item button:hover { background: var(--salvia-clara); }

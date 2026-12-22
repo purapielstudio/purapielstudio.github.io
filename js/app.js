@@ -4,7 +4,7 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const buscar = (id) => TRATAMIENTOS.find((t) => t.id === id);
   const precio = (t) => t.precio === null ? "Consultar"
-    : (t.desde ? "Desde " : "") + "$" + Number(t.precio).toLocaleString("es-AR");
+    : (t.desde ? "Desde " : "") + "$" + Number(t.precio).toLocaleString("es-AR") + (t.unidad ? ` <small>${esc(t.unidad)}</small>` : "");
   const whatsapp = (texto) =>
     window.open(`https://wa.me/${LOCAL.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 
@@ -32,7 +32,7 @@
     if (resultado) {
       const [t, otra] = resultado.map(buscar);
       $("#quiz").innerHTML = `${avance}<h3 tabindex="-1">Te recomendamos</h3>
-        <div class="sugerido"><strong>${esc(t.nombre)}</strong><p>${esc(t.texto)}</p></div>
+        <div class="sugerido"><strong>${esc(t.nombre)}</strong><p>${esc(t.texto)}</p>${t.precio === null ? "" : `<p class="precio">${precio(t)}</p>`}</div>
         <button type="button" class="boton ancho" data-turno="${t.id}">Pedir turno</button>
         ${otra ? `<p class="otra">También te puede servir: <button type="button" data-turno="${otra.id}">${esc(otra.nombre)}</button></p>` : ""}
         <button type="button" class="texto-boton" data-reiniciar>Empezar de nuevo</button>`;
@@ -56,11 +56,13 @@
   /* ---------- Tratamientos ---------- */
 
   let categoria = "";
+  $("#nota").textContent = NOTA_CORPORALES;
   $("#categorias").innerHTML = [["", "Todos"], ...Object.entries(CATEGORIAS)]
     .map(([v, n]) => `<button type="button" data-categoria="${v}">${esc(n)}</button>`).join("");
 
   const mostrarLista = () => {
     $$("[data-categoria]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.categoria === categoria));
+    $("#nota").hidden = categoria !== "" && categoria !== "corporal";
     $("#lista").innerHTML = TRATAMIENTOS.filter((t) => !categoria || t.categoria === categoria).map((t) =>
       `<article class="item"><h3>${esc(t.nombre)}</h3><span class="precio">${precio(t)}</span>
        <p>${esc(t.texto)}</p>
