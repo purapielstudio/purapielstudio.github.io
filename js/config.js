@@ -10,7 +10,7 @@ const LOCAL = {
 
   // direccion es lo que se lee en la página. mapa es lo que se busca en Google Maps.
   // Si no se quiere publicar la dirección exacta, dejar solo la zona.
-  direccion: "Pío Collivadino 299, Temperley",
+  direccion: "Pío Collivadino 299, esquina Anchoris, Temperley",
   // Van coordenadas porque buscando "Pío Collivadino" Google lleva al museo de Banfield.
   mapa: "-34.7562478,-58.3661944",
 
