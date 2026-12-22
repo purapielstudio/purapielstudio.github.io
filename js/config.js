@@ -10,8 +10,9 @@ const LOCAL = {
 
   // direccion es lo que se lee en la página. mapa es lo que se busca en Google Maps.
   // Si no se quiere publicar la dirección exacta, dejar solo la zona.
-  direccion: "San José, Temperley",
-  mapa: "San José, Temperley, Buenos Aires, Argentina",
+  direccion: "Pío Collivadino 299, Temperley",
+  // Van coordenadas porque buscando "Pío Collivadino" Google lleva al museo de Banfield.
+  mapa: "-34.7562478,-58.3661944",
 
   // Por ejemplo: [["Lunes a viernes", "10 a 19 h"], ["Sábados", "10 a 14 h"]]
   // Vacío = se muestra "Atención con turno previo".
