@@ -20,6 +20,6 @@ const LOCAL = {
 
   momentos: ["Mañana", "Tarde", "Me da igual"],
 
-  // Muestra el aviso "Página de muestra". Poner false al publicar la página real.
-  demo: true,
+  // Muestra el aviso "Página de muestra". Está en false porque ya están todos los datos.
+  demo: false,
 };

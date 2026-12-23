@@ -3,6 +3,7 @@ const CATEGORIAS = { facial: "Faciales", corporal: "Corporales", depilacion: "De
 // Aclaración que se lee debajo del título de cada grupo.
 const NOTAS = {
   "Tratamientos especiales": "Precio por sesión, con descuento si pagás un paquete. Incluyen limpieza facial profunda y aparatología, salvo el de papada.",
+  "Premium con microneedling": "Si tenés o tuviste queloides, avisanos antes de pedir el turno.",
   "Corporales": "Se cobran por sesión. Cuando dice “por zona”, las zonas son: abdomen y cintura, glúteos y muslos, o brazos y espalda. El peeling corporal es para todo el cuerpo, en un pago único.",
 };
 
@@ -38,7 +39,7 @@ const TRATAMIENTOS = [
   { id: "exosomas", categoria: "facial", grupo: "Premium con microneedling", nombre: "Microneedling con exosomas y PDRN", precio: 35000,
     texto: "Microneedling combinado con exosomas y PDRN." },
   { id: "cicatrices", categoria: "facial", grupo: "Premium con microneedling", nombre: "Cicatrices de acné o de cortes", precio: 36000,
-    texto: "Para trabajar el aspecto y la textura de las cicatrices." },
+    texto: "Para trabajar el aspecto y la textura de las cicatrices. Si son queloides, se evalúa en la consulta." },
 
   { id: "peeling-verano", categoria: "facial", grupo: "Peelings", nombre: "Peeling de verano", precio: 30000,
     texto: "Para renovar e hidratar la piel." },
@@ -86,7 +87,7 @@ const TRATAMIENTOS = [
     texto: "Piernas, axilas y rostro." },
   { id: "depilacion", categoria: "depilacion", grupo: "Depilación definitiva, otras zonas", nombre: "Depilación por zona", precio: null,
     texto: "Si buscás una zona que no está en los combos, consultanos." },
-  { id: "podologia", categoria: "pies", nombre: "Podología", precio: null,
+  { id: "podologia", categoria: "pies", nombre: "Podología", precio: 23000,
     texto: "Limpieza y exfoliación profunda, callosidades y uñas encarnadas." },
 ];
 
