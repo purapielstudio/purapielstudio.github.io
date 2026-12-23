@@ -3,6 +3,15 @@
   const $$ = (s) => document.querySelectorAll(s);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const buscar = (id) => TRATAMIENTOS.find((t) => t.id === id);
+  // [[título, tratamientos], ...] en el orden de la lista.
+  const grupos = (lista) => {
+    const g = new Map();
+    for (const t of lista) {
+      const titulo = t.grupo || CATEGORIAS[t.categoria];
+      g.set(titulo, [...(g.get(titulo) || []), t]);
+    }
+    return [...g];
+  };
   const precio = (t) => t.precio === null ? "Consultar"
     : (t.desde ? "Desde " : "") + "$" + Number(t.precio).toLocaleString("es-AR") + (t.unidad ? ` <small>${esc(t.unidad)}</small>` : "");
   const whatsapp = (texto) =>
@@ -56,17 +65,17 @@
   /* ---------- Tratamientos ---------- */
 
   let categoria = "";
-  $("#nota").textContent = NOTA_CORPORALES;
   $("#categorias").innerHTML = [["", "Todos"], ...Object.entries(CATEGORIAS)]
     .map(([v, n]) => `<button type="button" data-categoria="${v}">${esc(n)}</button>`).join("");
 
   const mostrarLista = () => {
     $$("[data-categoria]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.categoria === categoria));
-    $("#nota").hidden = categoria !== "" && categoria !== "corporal";
-    $("#lista").innerHTML = TRATAMIENTOS.filter((t) => !categoria || t.categoria === categoria).map((t) =>
-      `<article class="item"><h3>${esc(t.nombre)}</h3><span class="precio">${precio(t)}</span>
+    const visibles = TRATAMIENTOS.filter((t) => !categoria || t.categoria === categoria);
+    $("#lista").innerHTML = grupos(visibles).map(([titulo, items]) => `<section class="grupo"><h3>${esc(titulo)}</h3>
+      ${NOTAS[titulo] ? `<p class="aviso">${esc(NOTAS[titulo])}</p>` : ""}
+      <div class="lista">${items.map((t) => `<article class="item"><h4>${esc(t.nombre)}</h4><span class="precio">${precio(t)}</span>
        <p>${esc(t.texto)}</p>
-       <button type="button" data-turno="${t.id}" aria-label="Pedir turno para ${esc(t.nombre)}">Pedir turno</button></article>`).join("");
+       <button type="button" data-turno="${t.id}" aria-label="Pedir turno para ${esc(t.nombre)}">Pedir turno</button></article>`).join("")}</div></section>`).join("");
   };
 
   /* ---------- Pedir turno ---------- */
@@ -75,7 +84,8 @@
   const radios = (nombre, valores) => valores.map((v, i) =>
     `<label><input type="radio" name="${nombre}" value="${esc(v)}"${i ? "" : " checked"}><span>${esc(v)}</span></label>`).join("");
   $("#tratamiento").innerHTML = `<option value="">${NO_SE}</option>` +
-    TRATAMIENTOS.map((t) => `<option value="${t.id}">${esc(t.nombre)}</option>`).join("");
+    grupos(TRATAMIENTOS).map(([titulo, items]) => `<optgroup label="${esc(titulo)}">${
+      items.map((t) => `<option value="${t.id}">${esc(t.nombre)}</option>`).join("")}</optgroup>`).join("");
   $("#momentos").innerHTML = radios("momento", LOCAL.momentos);
   $("#primera").innerHTML = radios("primera", ["Sí", "No"]);
 

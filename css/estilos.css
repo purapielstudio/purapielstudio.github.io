@@ -15,8 +15,8 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--bosque); overflow-x: clip; font: 16px/1.5 Figtree, "Segoe UI", system-ui, sans-serif; }
-h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
-h1, h2, h3, .marca { font-family: var(--titulos); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1, h2, h3, h4, p, ul, fieldset { margin: 0; padding: 0; }
+h1, h2, h3, h4, .marca { font-family: var(--titulos); font-weight: 400; line-height: 1.1; text-wrap: balance; }
 h2 { font-size: clamp(32px, 4.4vw, 46px); }
 button, input, select { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
@@ -63,10 +63,12 @@ img, svg { display: block; max-width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .chips button { min-height: 44px; padding: 0 15px; border: 1px solid var(--linea); border-radius: 99px; background: #fff; font-weight: 500; }
 .chips button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
-.nota { max-width: 48em; margin-top: 16px; }
-.lista { display: grid; column-gap: 56px; margin-top: 12px; }
+.grupo { margin-top: 36px; }
+.grupo > h3 { font-size: 30px; color: var(--verde); }
+.grupo > .aviso { max-width: 48em; }
+.lista { display: grid; column-gap: 56px; margin-top: 4px; }
 .item { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start; align-content: start; padding: 20px 0; border-bottom: 1px solid var(--linea); }
-.item h3 { font-size: 25px; }
+.item h4 { font-size: 23px; }
 .precio { font-weight: 600; }
 .precio small { font-size: 14px; font-weight: 500; color: var(--suave); }
 .item .precio { padding-top: 4px; text-align: right; }
