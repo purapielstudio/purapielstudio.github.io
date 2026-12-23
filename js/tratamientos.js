@@ -11,6 +11,7 @@ const NOTAS = {
 // precio: número sin puntos (18000), o null para mostrar "Consultar".
 // unidad (opcional): lo que se lee debajo del precio, por ejemplo "por zona".
 // desde (opcional): true agrega "Desde" adelante del precio.
+// combo (opcional): true si el texto dice qué zonas trae. Se suma al nombre en el formulario y en WhatsApp.
 const TRATAMIENTOS = [
   { id: "limpieza-basica", categoria: "facial", grupo: "Limpiezas faciales", nombre: "Limpieza facial básica", precio: 23000,
     texto: "Para mantener la piel limpia y luminosa." },
@@ -73,15 +74,15 @@ const TRATAMIENTOS = [
 
   { id: "depi-mujer", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Depilación cuerpo completo, mujer", precio: 29000,
     texto: "Todas las zonas en un mismo combo." },
-  { id: "depi-verano", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo verano", precio: 23000,
+  { id: "depi-verano", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo verano", combo: true, precio: 23000,
     texto: "Piernas, cavado, tiro de cola y axilas." },
-  { id: "depi-mini", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo mini", precio: 18000,
+  { id: "depi-mini", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo mini", combo: true, precio: 18000,
     texto: "Piernas, axilas y bozo." },
   { id: "depi-hombre", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Depilación cuerpo completo, hombre", precio: 30000,
     texto: "Todas las zonas en un mismo combo." },
-  { id: "depi-upper", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo upper body", precio: 26000,
+  { id: "depi-upper", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo upper body", combo: true, precio: 26000,
     texto: "Pecho, abdomen, espalda y axilas." },
-  { id: "depi-claves", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo zonas claves", precio: 21000,
+  { id: "depi-claves", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo zonas claves", combo: true, precio: 21000,
     texto: "Piernas, axilas y rostro." },
   { id: "depilacion", categoria: "depilacion", grupo: "Depilación definitiva, otras zonas", nombre: "Depilación por zona", precio: null,
     texto: "Si buscás una zona que no está en los combos, consultanos." },

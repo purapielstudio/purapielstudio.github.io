@@ -55,7 +55,7 @@ img, svg { display: block; max-width: 100%; }
 .sugerido strong { display: block; font: 400 26px/1.15 var(--titulos); }
 .sugerido p { margin-top: 6px; }
 .otra { margin-top: 14px; }
-.otra button { padding: 0; min-height: 44px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.otra button { padding: 0; min-height: 44px; text-align: left; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Tratamientos */
 .banda { padding: clamp(40px, 6vw, 76px) var(--lado); }

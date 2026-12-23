@@ -3,6 +3,8 @@
   const $$ = (s) => document.querySelectorAll(s);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const buscar = (id) => TRATAMIENTOS.find((t) => t.id === id);
+  // En los combos suma lo que traen: "Combo mini (piernas, axilas y bozo)".
+  const completo = (t) => t.combo ? `${t.nombre} (${t.texto[0].toLowerCase()}${t.texto.slice(1).replace(/\.$/, "")})` : t.nombre;
   // [[título, tratamientos], ...] en el orden de la lista.
   const grupos = (lista) => {
     const g = new Map();
@@ -43,7 +45,7 @@
       $("#quiz").innerHTML = `${avance}<h3 tabindex="-1">Te recomendamos</h3>
         <div class="sugerido"><strong>${esc(t.nombre)}</strong><p>${esc(t.texto)}</p>${t.precio === null ? "" : `<p class="precio">${precio(t)}</p>`}</div>
         <button type="button" class="boton ancho" data-turno="${t.id}">Pedir turno</button>
-        ${otra ? `<p class="otra">También te puede servir: <button type="button" data-turno="${otra.id}">${esc(otra.nombre)}</button></p>` : ""}
+        ${otra ? `<p class="otra">También te puede servir: <button type="button" data-turno="${otra.id}">${esc(completo(otra))}</button>${otra.precio === null ? "" : ` <span class="precio">${precio(otra)}</span>`}</p>` : ""}
         <button type="button" class="texto-boton" data-reiniciar>Empezar de nuevo</button>`;
     } else {
       const opciones = zona ? zona.opciones : ZONAS;
@@ -85,7 +87,7 @@
     `<label><input type="radio" name="${nombre}" value="${esc(v)}"${i ? "" : " checked"}><span>${esc(v)}</span></label>`).join("");
   $("#tratamiento").innerHTML = `<option value="">${NO_SE}</option>` +
     grupos(TRATAMIENTOS).map(([titulo, items]) => `<optgroup label="${esc(titulo)}">${
-      items.map((t) => `<option value="${t.id}">${esc(t.nombre)}</option>`).join("")}</optgroup>`).join("");
+      items.map((t) => `<option value="${t.id}">${esc(completo(t))}</option>`).join("")}</optgroup>`).join("");
   $("#momentos").innerHTML = radios("momento", LOCAL.momentos);
   $("#primera").innerHTML = radios("primera", ["Sí", "No"]);
 
@@ -123,7 +125,7 @@
     if (!diaOk) return $("#dia").focus();
 
     const t = buscar($("#tratamiento").value);
-    const lineas = [`Tratamiento: ${t ? t.nombre : NO_SE}`, `Nombre: ${nombre}`];
+    const lineas = [`Tratamiento: ${t ? completo(t) : NO_SE}`, `Nombre: ${nombre}`];
     if (!regalo) {
       if (dia) {
         const [a, m, d] = dia.split("-").map(Number);
