@@ -3,7 +3,7 @@ const CATEGORIAS = { facial: "Faciales", corporal: "Corporales", depilacion: "De
 // Aclaración que se lee debajo del título de cada grupo.
 const NOTAS = {
   "Tratamientos especiales": "Precio por sesión, con descuento si pagás un paquete. Incluyen limpieza facial profunda y aparatología, salvo el de papada.",
-  "Corporales": "Se cobran por sesión. Cuando dice “por zona”, las zonas son: abdomen y cintura, glúteos y muslos, o brazos y espalda.",
+  "Corporales": "Se cobran por sesión. Cuando dice “por zona”, las zonas son: abdomen y cintura, glúteos y muslos, o brazos y espalda. El peeling corporal es para todo el cuerpo, en un pago único.",
 };
 
 // Cada bloque { ... } es un tratamiento.
@@ -60,7 +60,7 @@ const TRATAMIENTOS = [
     texto: "Maniobras suaves para ayudar a drenar líquidos." },
   { id: "piernas", categoria: "corporal", nombre: "Piernas cansadas", precio: 30000, unidad: "por sesión",
     texto: "Una sesión pensada para aliviar la sensación de pesadez." },
-  { id: "peeling-corporal", categoria: "corporal", nombre: "Peeling corporal", precio: 35000, unidad: "por zona",
+  { id: "peeling-corporal", categoria: "corporal", nombre: "Peeling corporal", precio: 35000, unidad: "cuerpo completo",
     texto: "Exfoliación química y mecánica, con sérums ricos en vitaminas y máscaras hidratantes." },
   { id: "acne", categoria: "corporal", nombre: "Acné corporal", precio: 32000, desde: true, unidad: "por sesión",
     texto: "Tratamiento para la piel de la espalda con tendencia al acné." },
@@ -71,8 +71,20 @@ const TRATAMIENTOS = [
   { id: "despigmentante", categoria: "corporal", nombre: "Despigmentante para axilas o ingle", precio: 20000, unidad: "por sesión",
     texto: "Para trabajar el tono de la piel en zonas delicadas." },
 
-  { id: "depilacion", categoria: "depilacion", nombre: "Depilación definitiva", precio: null,
-    texto: "Se trabaja por zona y por sesiones. Consultá las promos vigentes." },
+  { id: "depi-mujer", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Depilación cuerpo completo, mujer", precio: 29000,
+    texto: "Todas las zonas en un mismo combo." },
+  { id: "depi-verano", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo verano", precio: 23000,
+    texto: "Piernas, cavado, tiro de cola y axilas." },
+  { id: "depi-mini", categoria: "depilacion", grupo: "Depilación definitiva, mujeres", nombre: "Combo mini", precio: 18000,
+    texto: "Piernas, axilas y bozo." },
+  { id: "depi-hombre", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Depilación cuerpo completo, hombre", precio: 30000,
+    texto: "Todas las zonas en un mismo combo." },
+  { id: "depi-upper", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo upper body", precio: 26000,
+    texto: "Pecho, abdomen, espalda y axilas." },
+  { id: "depi-claves", categoria: "depilacion", grupo: "Depilación definitiva, hombres", nombre: "Combo zonas claves", precio: 21000,
+    texto: "Piernas, axilas y rostro." },
+  { id: "depilacion", categoria: "depilacion", grupo: "Depilación definitiva, otras zonas", nombre: "Depilación por zona", precio: null,
+    texto: "Si buscás una zona que no está en los combos, consultanos." },
   { id: "podologia", categoria: "pies", nombre: "Podología", precio: null,
     texto: "Limpieza y exfoliación profunda, callosidades y uñas encarnadas." },
 ];
@@ -103,5 +115,13 @@ const ZONAS = [
     { nombre: "Relajarme", ir: ["spa", "spa-espalda"] },
   ] },
   { nombre: "Los pies", ir: ["podologia"] },
-  { nombre: "Depilación", ir: ["depilacion"] },
+  { nombre: "Depilación", pregunta: "¿Qué te gustaría depilar?", opciones: [
+    { nombre: "Cuerpo completo, mujer", ir: ["depi-mujer", "depi-verano"] },
+    { nombre: "Cuerpo completo, hombre", ir: ["depi-hombre", "depi-upper"] },
+    { nombre: "Piernas, cavado, tiro de cola y axilas", ir: ["depi-verano", "depi-mini"] },
+    { nombre: "Piernas, axilas y bozo", ir: ["depi-mini", "depi-verano"] },
+    { nombre: "Pecho, abdomen, espalda y axilas", ir: ["depi-upper", "depi-hombre"] },
+    { nombre: "Piernas, axilas y rostro", ir: ["depi-claves", "depi-hombre"] },
+    { nombre: "Otra zona", ir: ["depilacion"] },
+  ] },
 ];
