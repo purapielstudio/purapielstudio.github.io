@@ -16,7 +16,7 @@ const LOCAL = {
 
   // Por ejemplo: [["Lunes a viernes", "10 a 19 h"], ["Sábados", "10 a 14 h"]]
   // Vacío = se muestra "Atención con turno previo".
-  horarios: [],
+  horarios: [["Lunes a viernes", "9 a 20 h"], ["Sábados", "9 a 16 h"]],
 
   momentos: ["Mañana", "Tarde", "Me da igual"],
 
